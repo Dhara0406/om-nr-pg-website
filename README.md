@@ -24,7 +24,12 @@ Things you might change:
 - **Room descriptions:** in the `<!-- Rooms -->` section.
 - **Enquiry form:** the link on the "Fill enquiry form" button.
 
-Colours are at the top of `css/style.css` (`--teal` and `--saffron`).
+- **Branches:** the `<!-- Location -->` section has one tab and panel per branch (Memnagar, Ghatlodia),
+  each with its address, map and "Get directions" link. The footer repeats both addresses.
+
+Colours are at the top of `css/style.css` (`--teal` and `--saffron`). Dark mode colours are in the
+`[data-theme="dark"]` block just below. Visitors switch with the sun/moon button in the header;
+the site starts in their device's mode and remembers their choice in their own browser.
 
 ## Add photos
 
