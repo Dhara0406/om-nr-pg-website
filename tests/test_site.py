@@ -1,3 +1,5 @@
+from conftest import ROOT
+
 ADDRESS = "SUR NO. 3, Rabari Vas, Anand Park, 81, Memnagar, Ahmedabad, Gujarat 380052"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScjkauldhIQgVQHqgJTam0LJenxhS9qfBEErUQcdNmceJRFxQ/viewform"
 MAP_URL = "https://maps.google.com/maps?q=OM+NR+Paying+Guest+Memnagar+Ahmedabad&output=embed"
@@ -42,3 +44,18 @@ def test_mobile_viewport(page):
 def test_review_script_included(page):
     scripts = page.find_all("script", src="js/review.js")
     assert scripts and "defer" in scripts[0].attrs
+
+
+def test_gallery_uses_real_photos(page):
+    imgs = page.by_id("gallery").find_all("img")
+    assert len(imgs) == 3
+    for img in imgs:
+        src = img.attrs["src"]
+        assert "placeholder" not in src and (ROOT / src).is_file(), src
+        assert img.attrs.get("alt", "").strip()
+
+
+def test_hero_uses_building_photo():
+    css = (ROOT / "css" / "style.css").read_text(encoding="utf-8")
+    assert "../images/building.jpg" in css
+    assert (ROOT / "images" / "building.jpg").is_file()

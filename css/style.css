@@ -83,8 +83,9 @@ p { margin: 0 0 1em; }
 .hero {
   color: #fff;
   background:
-    radial-gradient(circle at 85% 15%, rgba(242, 159, 5, .35), transparent 40%),
-    linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    linear-gradient(100deg, rgba(10, 54, 66, .94) 0%, rgba(15, 76, 92, .82) 55%, rgba(15, 76, 92, .45) 100%),
+    url("../images/building.jpg") center 30% / cover no-repeat,
+    var(--teal-dark);
   padding: 3.5rem 0 4rem;
 }
 .hero-inner { max-width: 760px; }
@@ -126,7 +127,15 @@ p { margin: 0 0 1em; }
 
 /* Gallery */
 .gallery-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); }
-.gallery-grid figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--line); }
+.gallery-grid figure:first-child { grid-column: 1 / -1; }
+.gallery-grid figure {
+  position: relative; margin: 0; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--line); box-shadow: var(--shadow);
+}
+.gallery-grid figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 1.5rem .9rem .7rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .6)); color: #fff; font-weight: 600; font-size: .9rem;
+}
 .gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .gallery-grid figure:hover img { transform: scale(1.04); }
 
@@ -211,6 +220,7 @@ textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px
 /* Tablet and up */
 @media (min-width: 720px) {
   .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-grid figure:first-child { grid-column: auto; }
   .reviews-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .enquiry-inner { grid-template-columns: 1.4fr 1fr; }
   .enquiry-actions { justify-content: flex-end; }

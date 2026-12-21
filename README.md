@@ -28,11 +28,15 @@ Colours are at the top of `css/style.css` (`--teal` and `--saffron`).
 
 ## Add photos
 
-1. Put your photos in the `images/` folder, for example `room-1.jpg`.
-   Resize them to about 1200px wide first so the page stays fast.
-2. In `index.html`, find the `<!-- Gallery -->` section and change
-   `images/placeholder-1.svg` to `images/room-1.jpg`, and so on for each photo.
-3. Update the `alt="..."` text to describe each photo, for example `alt="3 sharing room"`.
+The gallery shows three photos taken from the client's old Google Site:
+`images/room-sharing.jpg`, `images/room-wardrobe.jpg` and `images/building.jpg`.
+The building photo is also the background of the top banner (set in `css/style.css`, `.hero`).
+
+To add or change a photo:
+1. Put the photo in the `images/` folder, for example `room-2.jpg`.
+   Resize it to about 1000–1200px wide first so the page stays fast.
+2. In `index.html`, find the `<!-- Gallery -->` section and copy one `<figure>…</figure>` block.
+3. Change `src="images/..."`, the `alt="..."` description and the caption.
 
 ## Set up the reviews widget
 
