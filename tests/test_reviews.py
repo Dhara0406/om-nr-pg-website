@@ -8,9 +8,13 @@ FALLBACK_URL = "https://www.google.com/maps/search/?api=1&query=OM+NR+Paying+Gue
 
 
 def run_review_js(text, clipboard):
+    return run_review_js_with(text, clipboard)
+
+
+def run_review_js_with(text, clipboard, exec_command=False):
     out = subprocess.run(
         ["node", str(ROOT / "tests" / "review_harness.js"), str(ROOT / "js" / "review.js"),
-         json.dumps({"text": text, "clipboard": clipboard})],
+         json.dumps({"text": text, "clipboard": clipboard, "execCommand": exec_command})],
         capture_output=True, text=True, timeout=20,
     )
     assert out.returncode == 0, out.stderr
@@ -84,3 +88,24 @@ def test_clipboard_denied_still_opens_google():
     result = run_review_js("Nice stay", "reject")
     assert "open" in [e[0] for e in result["events"]]
     assert "copied" not in result["status"].lower()
+
+
+def test_copy_happens_before_google_takes_focus():
+    # On phones the new tab takes focus at once; copying afterwards fails.
+    result = run_review_js("Great PG", "needs-focus")
+    names = [e[0] for e in result["events"]]
+    assert ["clipboard", "Great PG"] in result["events"]
+    assert names.index("clipboard") < names.index("open")
+    assert "copied" in result["status"].lower()
+
+
+def test_no_clipboard_api_falls_back_to_execcommand():
+    full = run_review_js_with("Nice stay", "missing", exec_command=True)
+    names = [e[0] for e in full["events"]]
+    assert "execCommand" in names and names.index("execCommand") < names.index("open")
+    assert "copied" in full["status"].lower()
+
+
+def test_copy_failure_tells_guest_to_copy_by_hand():
+    result = run_review_js("Nice stay", "reject")
+    assert "couldn't copy" in result["status"].lower()

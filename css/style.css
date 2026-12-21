@@ -5,6 +5,8 @@
   --teal-soft: #e7f1f3;
   --saffron: #f29f05;
   --saffron-dark: #d98c00;
+  --amber-text: #8a5a00;   /* readable amber for text on light backgrounds */
+  --whatsapp-text: #0e7a3e;
   --ink: #1d2a30;
   --muted: #5b6b72;
   --line: #e3e8ea;
@@ -39,7 +41,8 @@ p { margin: 0 0 1em; }
 .container { width: min(1120px, 100% - 2rem); margin-inline: auto; }
 .center { text-align: center; margin-top: 2rem; }
 .icon { width: 1.2em; height: 1.2em; fill: currentColor; flex: none; }
-:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.hero :focus-visible, .section--cta :focus-visible, .site-footer :focus-visible { outline-color: var(--saffron); }
 
 /* Buttons */
 .btn {
@@ -87,9 +90,9 @@ p { margin: 0 0 1em; }
 .hero-inner { max-width: 760px; }
 .eyebrow {
   text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600;
-  color: var(--saffron-dark); margin-bottom: .6rem;
+  color: var(--amber-text); margin-bottom: .6rem;
 }
-.hero .eyebrow, .eyebrow--light { color: var(--saffron); }
+.hero .eyebrow, .eyebrow--light { color: #ffc14d; }
 .lead { font-size: 1.1rem; color: rgba(255, 255, 255, .88); max-width: 60ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0; }
 .hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -202,8 +205,8 @@ textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: .55rem 0;
   font-size: .78rem; font-weight: 600; text-decoration: none; color: var(--teal);
 }
-.mobile-bar a:nth-child(2) { color: #128c4b; }
-.mobile-bar a:nth-child(3) { color: var(--saffron-dark); }
+.mobile-bar a:nth-child(2) { color: var(--whatsapp-text); }
+.mobile-bar a:nth-child(3) { color: var(--amber-text); }
 
 /* Tablet and up */
 @media (min-width: 720px) {
