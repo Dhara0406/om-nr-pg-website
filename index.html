@@ -134,7 +134,46 @@
         <header class="section-head">
           <p class="eyebrow">Reviews</p>
           <h2>What our guests say</h2>
+          <p>Real reviews from our guests on Google.</p>
         </header>
+
+        <div class="reviews-grid">
+          <!-- Existing Google reviews (free widget) -->
+          <div class="review-panel">
+            <div id="reviews-widget" class="reviews-widget">
+              <!-- WIDGET EMBED CODE GOES HERE: paste the free Trustindex (or Elfsight) Google Reviews widget code inside this div. See README. -->
+            </div>
+            <a id="reviews-fallback" class="reviews-fallback" href="https://www.google.com/maps/search/?api=1&amp;query=OM+NR+Paying+Guest+Memnagar+Ahmedabad" target="_blank" rel="noopener">
+              <span class="g-badge" aria-hidden="true">G</span>
+              <span><strong>See all our reviews on Google</strong><br><small>Opens Google Maps</small></span>
+            </a>
+          </div>
+
+          <!-- Leave a review -->
+          <div class="review-panel review-panel--write">
+            <h3>Stayed with us? Share your experience</h3>
+            <p class="muted">Your review helps other students and working professionals find a good PG. It takes one minute.</p>
+
+            <label for="review-text" class="field-label">Your review (optional)</label>
+            <textarea id="review-text" rows="4" placeholder="For example: clean rooms, friendly owner, good location…"></textarea>
+            <button id="review-btn" class="btn btn-primary btn-block" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              Post my review on Google
+            </button>
+            <p id="review-status" class="review-status" aria-live="polite"></p>
+            <p class="hint">We open Google's review page and copy your text so you can paste it there. You post it from your own Google account.</p>
+
+            <div class="review-or"><span>or</span></div>
+
+            <div class="qr-row">
+              <figure class="qr">
+                <img src="images/review-qr.png" alt="QR code to write a Google review for OM NR PG" width="140" height="140" loading="lazy">
+                <figcaption>Scan to review us on Google</figcaption>
+              </figure>
+              <a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=ChIJ73lR8aSFXjkRc7q1AyWKGjk" target="_blank" rel="noopener">Review us on Google</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
